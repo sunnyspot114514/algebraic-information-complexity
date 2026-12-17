@@ -2,7 +2,7 @@
 
 ## A. Online linear acquisition (active)
 - Preserve nullity upper bound, direct-sum reduction and single-circuit result.
-- Test the sharpness of Greedy separately from optimal online algorithms.
+- Greedy sharpness: solved asymptotically for growing fields; binary explicit lower family also verified. Optimal online policy remains a separate open question.
 - Study nullity two via an exact finite-state minimax solver; distinguish fixed field and growing field.
 - Check online matroid spanning and sparse-representation literature.
 - Seek a genuine structural lower bound for all online algorithms.

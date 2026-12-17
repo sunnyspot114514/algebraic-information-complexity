@@ -10,15 +10,27 @@ This research archive follows three concrete models, from structural constraints
 
 Let D be a known linear dictionary with M columns, rank r and nullity ν=M−r. A request is a vector in its span. Queries purchase dictionary columns permanently; linear combinations of purchased answers are free.
 
+**The ν+1 bound for exact incremental Greedy is asymptotically tight when the field may grow.** A separate binary construction also attains a ratio growing linearly with ν. The code checked all minimum-cost representations for 20 finite dictionaries (including the first-stage unique minimum acquisition).
+
 | Model | Competitive ratio or guarantee |
 |---|---:|
 | Arbitrary unit-cost linear queries | 1 |
 | Independent dictionary | 1 |
 | Single even circuit of size k, unit cost | 2−2/k |
 | Any dictionary, positive additive costs, exact incremental Greedy | ≤ ν+1 |
+| Growing-field Greedy worst case, fixed ν | supremum ν+1 |
 | Direct sum of components with nullities νᵢ | ≤ 1+max νᵢ |
 
-[Model and proofs](docs/ONLINE.md) · [Related work](docs/SOURCES.md)
+[Model and proofs](docs/ONLINE.md) · [Recorded output](results/greedy.txt) · [Related work](docs/SOURCES.md)
+
+| Nullity ν | Hub dimension s | Greedy | Offline | Ratio |
+|---:|---:|---:|---:|---:|
+| 1 | 64 | 126 | 64 | 1.969 |
+| 2 | 16 | 42 | 16 | 2.625 |
+| 2 | 64 | 186 | 64 | **2.906** |
+| 3 | 16 | 52 | 16 | 3.250 |
+
+These are exact constructed-instance purchase counts, not benchmark-dependent runtime or a lower bound on the best online algorithm.
 
 ## 2. Structural information changes required multiplication precision
 
@@ -33,6 +45,15 @@ For (Z/2ᴺZ)[z]/(zⁿ), let d=min(N,n). The ratio between optimal rectangular a
 [Finite-ring notes](docs/IDEALS.md)
 
 ## Methods and reproducibility
+
+Python 3.10+; standard library only. Run from the root:
+
+```bash
+python scripts/check_greedy.py
+python scripts/check_ideals.py
+```
+
+The first script checks 20 constructed dictionaries by exhaustive kernel-coset enumeration and modular rank; the second checks 96 target profiles against assignment duality and six evaluation quotient rings. [Greedy log](results/greedy.txt) · [Finite-ring log](results/ideals.txt)
 
 | File | Purpose |
 |---|---|

@@ -1,0 +1,10 @@
+matching N=n=2: 6 profiles
+matching N=n=3: 20 profiles
+matching N=n=4: 70 profiles
+eval N=2,n=2: kernel=4, profile=[2, 1]
+eval N=2,n=3: kernel=16, profile=[2, 1, 0]
+eval N=3,n=2: kernel=16, profile=[2, 1]
+eval N=3,n=3: kernel=64, profile=[3, 2, 1]
+eval N=4,n=3: kernel=512, profile=[3, 2, 1]
+eval N=3,n=4: kernel=512, profile=[3, 2, 1, 0]
+PASS: 96 profiles and six finite rings

@@ -33,3 +33,40 @@ For edges uv of an undirected graph use d_uv=e_u−e_v. A request e_v−e_r is s
 ## Open distinction
 
 The bound on Greedy does not by itself establish the optimal deterministic (or randomized) ratio over all online algorithms. The exact worst-case function at nullity two and above remains open in this archive. Even a lower bound matching Greedy's upper bound would not establish a minimax lower bound.
+
+
+## Sharpness of exact incremental Greedy (new, 2026-12-18)
+
+For every fixed ν≥1, the factor ν+1 is the supremum of Greedy's ratio over unit-cost dictionaries with nullity ν when the field may grow. This is not a theorem about the best online algorithm.
+
+A general construction uses a full-row-rank ν×s matrix V over a finite field, whose row span has minimum Hamming distance Δ≥2. Let v_1,...,v_ν denote its rows in a hub space F^s with standard basis O={e_1,...,e_s}. Set ℓ=Δ−1. Add ℓ−1 private independent auxiliary coordinates for each k. The kth alternative block A_k consists of its ℓ−1 auxiliary unit vectors and one final vector v_k minus their sum. Thus the block sum is v_k, each block has ℓ columns, and all dictionary columns together span ambient rank s+ν(ℓ−1). There are s+νℓ columns, so nullity is exactly ν.
+
+All representations of a hub target u have the following form: every block A_k has a common coefficient λ_k (necessary for all private auxiliary coordinates to cancel), and the coefficients on O are u−Σ λ_k v_k. Conversely every choice of λ gives a representation.
+
+Request v_1,...,v_ν first. Inductively Greedy has bought only the previous blocks. The new block A_k can serve v_k at cost ℓ. If a representation gives zero coefficient to A_k, its residual hub vector has nonzero coefficient of v_k in the row basis, and therefore has at least Δ nonzero hub entries. None are yet purchased. If it gives nonzero coefficient to A_k, it must buy the whole block. To attain cost precisely ℓ, it must buy no other new block or hub coordinate. Independence of the rows forces λ_k=1 and all other λ_j=0 when the hub residual vanishes. Therefore every exact Greedy implementation is forced to purchase precisely A_k, not just one particular tie-breaking rule.
+
+Now request every e_j in the hub. The purchased blocks span a νℓ-dimensional space intersecting the hub exactly in span(v_1,...,v_ν), so Greedy needs s−ν further independent columns. It cannot purchase redundant columns, and each remaining available column belongs to O. Its final cost is νℓ+s−ν. Offline buys O for s; rank of the final requests proves OPT≥s. Hence the ratio is
+
+1 + ν(Δ−2)/s.
+
+### Growing field
+
+Take prime q≥s, distinct α_1,...,α_s in F_q and rows v_k=(α_j^{k−1})_j for k=1,...,ν. A nonzero polynomial of degree ≤ν−1 has at most ν−1 roots, giving minimum distance Δ=s−ν+1 (the bound is attained by a product of ν−1 distinct linear factors). Thus ℓ=s−ν and
+
+C_Greedy/OPT = (ν+1)(s−ν)/s → ν+1.
+
+Combined with the upper bound, this proves tightness over growing fields. E.g. ν=2 and s=64 gives 186/64=2.90625.
+
+### Fixed field, including binary
+
+Take the columns of V to be all nonzero vectors in F_q^ν repeated t times. Then s=t(q^ν−1), rank ν, and every nonzero linear combination of rows has exactly Δ=t(q−1)q^{ν−1} nonzero entries. Therefore as t→∞ the Greedy ratio tends to
+
+1 + ν (q−1)q^{ν−1}/(q^ν−1).
+
+In particular over F_2 the ratio grows linearly in ν, with coefficient approaching 1/2. The fixed-field exact optimal Greedy factor is not determined by this construction.
+
+### Verification and limitations
+
+Run python scripts/check_greedy.py. It explicitly builds the dictionary, checks its rank and nullity, enumerates every kernel coset representation for each demand, verifies all first-stage minimum extensions are exactly the prescribed block, checks span feasibility by modular Gaussian elimination, and checks final costs. All 20 instances in the recorded run passed. This finite verification supports the implementation of the analytic construction, not general correctness or originality.
+
+The online algorithm knows the entire dictionary. In particular, it could recognize and buy the hub O right at the first request in this example. On the displayed sequence that strategy pays exactly OPT, so the construction cannot be used as a lower bound on the best online policy. The mathematical question G(2) for those policies is still open in this archive.
