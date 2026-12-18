@@ -34,7 +34,7 @@
 
 ### 精确 Minimax 初步实验
 
-61 个二元域零空间维数为 2 的字典（秩 3–4）：最优确定性竞争比最大为 1.5；最优平局处理的 Greedy 在全部实例中一致。[方法与范围](docs/MINIMAX.md) · [日志](results/minimax.txt)。
+**精确 Minimax 扩展（2026-12-19）。** 秩 3–4：61 个二元字典；秩 5：覆盖全部 **325 个有标号字典**，按坐标置换对称性化为 15 种模式。最优确定性竞争比最大值由 3/2 提高至 **5/3**。所有测试中最优平局 Greedy 与 Minimax 数值相同，但并不构成一般性定理。[方法与范围](docs/MINIMAX.md) · [秩 5 数据](results/minimax_rank5.csv)。
 
 ## 2. 结构信息会改变乘法所需精度
 
@@ -56,6 +56,7 @@ Python 3.10+，只使用标准库。在仓库根目录运行：
 python scripts/check_greedy.py
 python scripts/check_ideals.py
 python scripts/check_minimax.py
+python scripts/check_minimax_rank5.py
 ```
 
 前者穷举 20 个字典的核余类表示并检查模秩；后者验证 96 个目标精度剖面与六个求值商环。[Greedy 日志](results/greedy.txt) · [有限环日志](results/ideals.txt)

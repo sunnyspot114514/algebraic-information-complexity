@@ -3,7 +3,7 @@
 ## A. Online linear acquisition (active)
 - Preserve nullity upper bound, direct-sum reduction and single-circuit result.
 - Greedy sharpness: solved asymptotically for growing fields; binary explicit lower family also verified. Optimal online policy remains a separate open question.
-- Study nullity two via an exact finite-state minimax solver; distinguish fixed field and growing field.
+- Binary nullity-two exact minimax: rank 3/4 (61 dictionaries) and complete rank 5 (325 dictionaries reduced to 15 signatures). Observed maximum optimal ratio 5/3 at rank 5; not a general bound. Next: rank-6 optimized solver and nonbinary/weighted cases; distinguish best-tie Greedy from minimax.
 - Check online matroid spanning and sparse-representation literature.
 - Seek a genuine structural lower bound for all online algorithms.
 

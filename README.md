@@ -34,7 +34,7 @@ These are exact constructed-instance purchase counts, not benchmark-dependent ru
 
 ### Exact minimax pilot
 
-61 binary nullity-two dictionaries (ranks 3–4): maximum optimal deterministic ratio 1.5; best-tie Greedy agrees on all instances. [Method and scope](docs/MINIMAX.md) · [Output](results/minimax.txt).
+**Exact minimax expansion (2026-12-19).** Ranks 3–4: 61 labeled binary dictionaries; rank 5: all **325 labeled dictionaries**, reduced to 15 coordinate-symmetry patterns. The maximum optimal deterministic ratio rises from 3/2 to **5/3**. Optimal tie-breaking Greedy matches minimax in each tested case, but this does not prove global equality. [Method and scope](docs/MINIMAX.md) · [Rank-5 CSV](results/minimax_rank5.csv).
 
 ## 2. Structural information changes required multiplication precision
 
@@ -56,6 +56,7 @@ Python 3.10+; standard library only. Run from the root:
 python scripts/check_greedy.py
 python scripts/check_ideals.py
 python scripts/check_minimax.py
+python scripts/check_minimax_rank5.py
 ```
 
 The first script checks 20 constructed dictionaries by exhaustive kernel-coset enumeration and modular rank; the second checks 96 target profiles against assignment duality and six evaluation quotient rings. [Greedy log](results/greedy.txt) · [Finite-ring log](results/ideals.txt)
