@@ -63,9 +63,9 @@ The first script checks 20 constructed dictionaries by exhaustive kernel-coset e
 | [docs/SOURCES.md](docs/SOURCES.md) | Literature boundaries and open questions |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Research agenda |
 
-## Attribution
+## Research context
 
-Xiwei Chen (SUNNY99) initiated and directed this AI-assisted exploration. The online analysis, algebraic derivations and verification planning were developed with GPT assistance; critical review excerpts supplied by the author informed the proof revisions. OpenAI's arithmetic tensor geometry motivated the exploration; the specific models here are distinct.
+Inspired by OpenAI's arithmetic tensor geometry, this exploration asks how information representations and acquisition constraints affect computational cost. See [related work](docs/SOURCES.md) for connections to information-based complexity, precision tracking and coding theory.
 
 ## Limitations
 

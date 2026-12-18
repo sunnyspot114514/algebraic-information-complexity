@@ -63,9 +63,9 @@ python scripts/check_ideals.py
 | [docs/SOURCES.md](docs/SOURCES.md) | 文献边界与开放问题 |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | 后续研究计划 |
 
-## 研究来源与贡献
+## 研究背景
 
-陈希伟（SUNNY99）提出并组织这项 AI 辅助研究，GPT 辅助数学推导、在线模型分析及复核规划；作者提供的批判性审查内容用于修订证明。研究受到 OpenAI 算术张量几何启发，但并非该理论的直接实现。
+受 OpenAI 算术张量几何启发，本研究探索信息表示与获取约束如何影响计算成本。与信息复杂度、精度传播和编码理论的联系见[相关文献](docs/SOURCES.md)。
 
 ## 局限性
 
