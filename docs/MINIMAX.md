@@ -1,0 +1,5 @@
+# Exact binary online minimax pilot
+
+State (S,W): purchased columns S and span W of all demands. Stop payoff is |S|/OPT(W), where OPT(W) is the smallest dictionary subset spanning W. The adversary chooses a vector outside W; the algorithm chooses a feasible superset of S. Maximize over stop or demand, minimize over responses. Every transition increases dim W, so recursion terminates. Demands already in W can be ignored: they convey no new constraints, and speculative purchases can be deferred until a demand requires them. For Greedy, restrict responses to minimum incremental cardinality; ties are optimized by the minimax policy. This is not worst tie-breaking Greedy.
+
+Enumerate a standard basis plus two distinct nonzero nonbasis columns over F2. Every simple binary dictionary of nullity two can be put in this form after choosing a basis and relabeling, but the counts are labeled pairs, not isomorphism classes. Rank 3: 6 pairs, all ratio 3/2. Rank 4: 55 pairs, 3 ratio 1 and 52 ratio 3/2. Optimal policy and best-tie Greedy agree on these 61 instances. No general bound follows from this finite pilot. Run python scripts/check_minimax.py.

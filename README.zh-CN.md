@@ -32,6 +32,10 @@
 
 这些是构造实例的精确购买数量，不是运行速度或对最优在线算法的下界。
 
+### 精确 Minimax 初步实验
+
+61 个二元域零空间维数为 2 的字典（秩 3–4）：最优确定性竞争比最大为 1.5；最优平局处理的 Greedy 在全部实例中一致。[方法与范围](docs/MINIMAX.md) · [日志](results/minimax.txt)。
+
 ## 2. 结构信息会改变乘法所需精度
 
 在实数截断多项式乘法中，使用 n 次双线性乘法、精确且免费线性运算、独立最坏情形相对乘法扰动。若被截断单项式满足统一先验 |aᵢbⱼ| ≤ ε^κ，则草稿的匹配上下界为 [n+n(n−1)(1−κ)/2]L+O(1)，其中 ε=2⁻ᴸ。三阶非均匀约束进一步揭示候选瓶颈效应。
@@ -51,6 +55,7 @@ Python 3.10+，只使用标准库。在仓库根目录运行：
 ```bash
 python scripts/check_greedy.py
 python scripts/check_ideals.py
+python scripts/check_minimax.py
 ```
 
 前者穷举 20 个字典的核余类表示并检查模秩；后者验证 96 个目标精度剖面与六个求值商环。[Greedy 日志](results/greedy.txt) · [有限环日志](results/ideals.txt)

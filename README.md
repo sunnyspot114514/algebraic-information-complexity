@@ -32,6 +32,10 @@ Let D be a known linear dictionary with M columns, rank r and nullity ν=M−r. 
 
 These are exact constructed-instance purchase counts, not benchmark-dependent runtime or a lower bound on the best online algorithm.
 
+### Exact minimax pilot
+
+61 binary nullity-two dictionaries (ranks 3–4): maximum optimal deterministic ratio 1.5; best-tie Greedy agrees on all instances. [Method and scope](docs/MINIMAX.md) · [Output](results/minimax.txt).
+
 ## 2. Structural information changes required multiplication precision
 
 In truncated polynomial multiplication over the reals, we analyzed n bilinear products under independent adversarial multiplicative perturbations and free exact linear operations. Under the uniform promise |aᵢbⱼ| ≤ ε^κ for truncated terms, the draft matched bounds yield total precision [n+n(n−1)(1−κ)/2]L+O(1), where ε=2⁻ᴸ. A separate three-coefficient analysis suggests a bottleneck under nonuniform promises.
@@ -51,6 +55,7 @@ Python 3.10+; standard library only. Run from the root:
 ```bash
 python scripts/check_greedy.py
 python scripts/check_ideals.py
+python scripts/check_minimax.py
 ```
 
 The first script checks 20 constructed dictionaries by exhaustive kernel-coset enumeration and modular rank; the second checks 96 target profiles against assignment duality and six evaluation quotient rings. [Greedy log](results/greedy.txt) · [Finite-ring log](results/ideals.txt)
