@@ -44,6 +44,10 @@ Exact deterministic circuit ratio: max(1,(k−1)/ceil(k/2)). A multi-branch cons
 
 A binary simplex-code and tree construction gives Ω(log(ν+1)) lower bounds for all deterministic and randomized online policies. [Proof](docs/HIERARCHICAL.md) · [Finite checks](results/hierarchical.csv) (code-distance checks, not full minimax experiments).
 
+### Dual-cover algorithm
+
+Minimal inconsistent linear constraints and online primal-dual covering yield a polynomial-time (ν+1)-competitive algorithm without exact minimum-support search. [Proof](docs/DUAL_COVER.md) · [Checks](results/dual_cover.txt).
+
 ## 2. Structural information changes required multiplication precision
 
 In truncated polynomial multiplication over the reals, we analyzed n bilinear products under independent adversarial multiplicative perturbations and free exact linear operations. Under the uniform promise |aᵢbⱼ| ≤ ε^κ for truncated terms, the draft matched bounds yield total precision [n+n(n−1)(1−κ)/2]L+O(1), where ε=2⁻ᴸ. A separate three-coefficient analysis suggests a bottleneck under nonuniform promises.
@@ -66,6 +70,7 @@ python scripts/check_ideals.py
 python scripts/check_minimax.py
 python scripts/check_multibranch.py
 python scripts/check_hierarchical.py
+python scripts/check_dual_cover.py
 python scripts/check_minimax_rank5.py
 ```
 

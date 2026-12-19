@@ -44,6 +44,10 @@
 
 利用二元 simplex 码与树状任务构造，证明所有确定性及随机在线策略的最坏竞争比均可达到 Ω(log(ν+1)) 下界。详见[证明](docs/HIERARCHICAL.md)与[有限核验](results/hierarchical.csv)；后者仅核验码距，并非完整 Minimax 实验。
 
+### 对偶覆盖算法
+
+通过最小不相容线性约束与在线 primal-dual 覆盖，得到多项式时间的 ν+1 竞争比算法，无需精确最小支持搜索。详见[证明](docs/DUAL_COVER.md)及[核验](results/dual_cover.txt)。
+
 ## 2. 结构信息会改变乘法所需精度
 
 在实数截断多项式乘法中，使用 n 次双线性乘法、精确且免费线性运算、独立最坏情形相对乘法扰动。若被截断单项式满足统一先验 |aᵢbⱼ| ≤ ε^κ，则草稿的匹配上下界为 [n+n(n−1)(1−κ)/2]L+O(1)，其中 ε=2⁻ᴸ。三阶非均匀约束进一步揭示候选瓶颈效应。
@@ -66,6 +70,7 @@ python scripts/check_ideals.py
 python scripts/check_minimax.py
 python scripts/check_multibranch.py
 python scripts/check_hierarchical.py
+python scripts/check_dual_cover.py
 python scripts/check_minimax_rank5.py
 ```
 
