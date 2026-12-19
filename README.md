@@ -36,6 +36,10 @@ These are exact constructed-instance purchase counts, not benchmark-dependent ru
 
 **Exact minimax expansion (2026-12-19).** Ranks 3–4: 61 labeled binary dictionaries; rank 5: all **325 labeled dictionaries**, reduced to 15 coordinate-symmetry patterns. The maximum optimal deterministic ratio rises from 3/2 to **5/3**. Optimal tie-breaking Greedy matches minimax in each tested case, but this does not prove global equality. [Method and scope](docs/MINIMAX.md) · [Rank-5 CSV](results/minimax_rank5.csv).
 
+### Basis strategies and randomized lower bounds
+
+Exact deterministic circuit ratio: max(1,(k−1)/ceil(k/2)). A multi-branch construction gives randomized online lower bound 2−1/(ν+1) in the supremum sense; nine restricted-game enumerations agree. [Proofs](docs/BASIS_STRATEGIES.md) · [Results](results/multibranch.csv).
+
 ## 2. Structural information changes required multiplication precision
 
 In truncated polynomial multiplication over the reals, we analyzed n bilinear products under independent adversarial multiplicative perturbations and free exact linear operations. Under the uniform promise |aᵢbⱼ| ≤ ε^κ for truncated terms, the draft matched bounds yield total precision [n+n(n−1)(1−κ)/2]L+O(1), where ε=2⁻ᴸ. A separate three-coefficient analysis suggests a bottleneck under nonuniform promises.
@@ -56,6 +60,7 @@ Python 3.10+; standard library only. Run from the root:
 python scripts/check_greedy.py
 python scripts/check_ideals.py
 python scripts/check_minimax.py
+python scripts/check_multibranch.py
 python scripts/check_minimax_rank5.py
 ```
 

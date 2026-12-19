@@ -36,6 +36,10 @@
 
 **精确 Minimax 扩展（2026-12-19）。** 秩 3–4：61 个二元字典；秩 5：覆盖全部 **325 个有标号字典**，按坐标置换对称性化为 15 种模式。最优确定性竞争比最大值由 3/2 提高至 **5/3**。所有测试中最优平局 Greedy 与 Minimax 数值相同，但并不构成一般性定理。[方法与范围](docs/MINIMAX.md) · [秩 5 数据](results/minimax_rank5.csv)。
 
+### 基底策略与随机化下界
+
+单回路确定性竞争比精确为 max(1,(k−1)/ceil(k/2))。多分支构造给出任意零空间维数 ν 的随机在线竞争比下界 2−1/(ν+1)（上确界意义），九组受限博弈枚举一致。详见[证明](docs/BASIS_STRATEGIES.md)与[结果](results/multibranch.csv)。
+
 ## 2. 结构信息会改变乘法所需精度
 
 在实数截断多项式乘法中，使用 n 次双线性乘法、精确且免费线性运算、独立最坏情形相对乘法扰动。若被截断单项式满足统一先验 |aᵢbⱼ| ≤ ε^κ，则草稿的匹配上下界为 [n+n(n−1)(1−κ)/2]L+O(1)，其中 ε=2⁻ᴸ。三阶非均匀约束进一步揭示候选瓶颈效应。
@@ -56,6 +60,7 @@ Python 3.10+，只使用标准库。在仓库根目录运行：
 python scripts/check_greedy.py
 python scripts/check_ideals.py
 python scripts/check_minimax.py
+python scripts/check_multibranch.py
 python scripts/check_minimax_rank5.py
 ```
 
