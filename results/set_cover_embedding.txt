@@ -1,0 +1,4 @@
+PASS U=3 F=((0, 1), (0, 2)) k=3 delta=2 nu=1 purchase subsets=64 opt_linear=[0, 2, 2, 3, 2, 3, 4, 5] opt_cover=[0, 1, 1, 1, 1, 1, 2, 2]
+PASS U=3 F=((0, 1), (0, 2), (1, 2)) k=3 delta=2 nu=3 purchase subsets=512 opt_linear=[0, 2, 2, 3, 2, 3, 3, 5] opt_cover=[0, 1, 1, 1, 1, 1, 1, 2]
+PASS U=3 F=((0,), (1, 2), (0, 2)) k=3 delta=2 nu=2 purchase subsets=512 opt_linear=[0, 2, 2, 4, 2, 3, 3, 5] opt_cover=[0, 1, 1, 2, 1, 1, 1, 2]
+PASS U=4 F=((0, 1, 2), (1, 2, 3)) k=7 delta=4 nu=2 purchase subsets=16384 opt_linear=[0, 4, 4, 6, 4, 6, 6, 7, 4, 8, 6, 10, 6, 10, 7, 11] opt_cover=[0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2]

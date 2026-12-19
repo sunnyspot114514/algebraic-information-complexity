@@ -48,6 +48,12 @@
 
 通过最小不相容线性约束与在线 primal-dual 覆盖，得到多项式时间的 ν+1 竞争比算法，无需精确最小支持搜索。详见[证明](docs/DUAL_COVER.md)及[核验](results/dual_cover.txt)。
 
+### 一般集合覆盖归约与 slack 反例（2026-12-20）
+
+二元线性码构造从树推广到任意集合系统，零空间维数等于总关联数减去全集大小。借助经典在线集合覆盖下界，得到一族单位成本字典的确定性竞争比下界 **Ω(log²(ν+1)/log log(ν+2))**。更强的随机化推论尚待原文核验。[证明](docs/SET_COVER_EMBEDDING.md) · [有限检查](results/set_cover_embedding.txt)。
+
+单次高斯消元可提取最小不相容回路。最大化最小剩余 slack 能改善个别实例，但在加权的零空间维数二问题中**最坏竞争比仍为 3**，即使每次选择唯一：(12A+5)/(4A+7) → 3。[证明与图结构刻画](docs/DUAL_COVER_GE.md) · [12,790 组测试及紧界构造](results/dual_cover_ge.txt)。
+
 ## 2. 结构信息会改变乘法所需精度
 
 在实数截断多项式乘法中，使用 n 次双线性乘法、精确且免费线性运算、独立最坏情形相对乘法扰动。若被截断单项式满足统一先验 |aᵢbⱼ| ≤ ε^κ，则草稿的匹配上下界为 [n+n(n−1)(1−κ)/2]L+O(1)，其中 ε=2⁻ᴸ。三阶非均匀约束进一步揭示候选瓶颈效应。
@@ -71,6 +77,8 @@ python scripts/check_minimax.py
 python scripts/check_multibranch.py
 python scripts/check_hierarchical.py
 python scripts/check_dual_cover.py
+python scripts/check_dual_cover_ge.py
+python scripts/check_set_cover_embedding.py
 python scripts/check_minimax_rank5.py
 ```
 

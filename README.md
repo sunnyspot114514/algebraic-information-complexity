@@ -48,6 +48,12 @@ A binary simplex-code and tree construction gives Ω(log(ν+1)) lower bounds for
 
 Minimal inconsistent linear constraints and online primal-dual covering yield a polynomial-time (ν+1)-competitive algorithm without exact minimum-support search. [Proof](docs/DUAL_COVER.md) · [Checks](results/dual_cover.txt).
 
+### General set-cover transfer and slack counterexample (2026-12-20)
+
+The binary code embedding extends from trees to arbitrary set systems, with nullity equal to incidence count minus universe size. It transfers the classical deterministic set-cover lower bound to **Ω(log²(ν+1)/log log(ν+2))** along an unbounded family of unit-cost dictionaries. The analogous stronger randomized transfer is conditional on a full source audit. [Proof](docs/SET_COVER_EMBEDDING.md) · [Checks](results/set_cover_embedding.txt).
+
+A one-pass Gaussian-elimination oracle extracts a minimal inconsistent row circuit. Max-min remaining slack improves some instances but **still has worst-case ratio 3 at nullity two with weighted costs**, even with unique choices: (12A+5)/(4A+7) → 3. [Proof and graph characterization](docs/DUAL_COVER_GE.md) · [12,790 test instances and tight-family checks](results/dual_cover_ge.txt).
+
 ## 2. Structural information changes required multiplication precision
 
 In truncated polynomial multiplication over the reals, we analyzed n bilinear products under independent adversarial multiplicative perturbations and free exact linear operations. Under the uniform promise |aᵢbⱼ| ≤ ε^κ for truncated terms, the draft matched bounds yield total precision [n+n(n−1)(1−κ)/2]L+O(1), where ε=2⁻ᴸ. A separate three-coefficient analysis suggests a bottleneck under nonuniform promises.
@@ -71,6 +77,8 @@ python scripts/check_minimax.py
 python scripts/check_multibranch.py
 python scripts/check_hierarchical.py
 python scripts/check_dual_cover.py
+python scripts/check_dual_cover_ge.py
+python scripts/check_set_cover_embedding.py
 python scripts/check_minimax_rank5.py
 ```
 

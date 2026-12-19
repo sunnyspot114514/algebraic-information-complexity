@@ -9,3 +9,7 @@ The adversary requests a root-to-leaf path. Offline cost <= k by buying the fina
 Over F2 use the simplex code: coordinates indexed by nonzero b in F2^h, codewords (a dot b)_b. k=2^h-1 and delta=2^(h-1), since every nonzero linear functional is one on half the vectors. Consequently deterministic and randomized ratios are Omega(log(nu+1)) along this family, even over a fixed binary field. Over growing fields use polynomial evaluation at k distinct points, delta=k-h+1; taking k large relative to h makes delta/k approach 1. This is an embedding of the nested online set-cover adversary into linear acquisition using private coordinates and code distance, not a claim of novelty for the adversary itself. The lower bounds apply to all exact policies, not just Greedy. The gap to the nu+1 upper bound remains open.
 
 Verification: exhaustive enumeration of nonzero simplex codewords for h=2,3,4 confirms their weights. The CSV reports analytic lower bounds, not measured minimax values. No full policy enumeration or new literature review was performed.
+
+## Follow-up (2026-12-20)
+
+The [general set-cover embedding](SET_COVER_EMBEDDING.md) extends this construction to arbitrary known set systems and gives a stronger deterministic lower bound through the classical unweighted set-cover theorem. The stronger randomized parameter transfer remains conditional pending a full primary-source audit.
