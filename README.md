@@ -54,6 +54,10 @@ The binary code embedding extends from trees to arbitrary set systems, with null
 
 A one-pass Gaussian-elimination oracle extracts a minimal inconsistent row circuit. Max-min remaining slack improves some instances but **still has worst-case ratio 3 at nullity two with weighted costs**, even with unique choices: (12A+5)/(4A+7) → 3. [Proof and graph characterization](docs/DUAL_COVER_GE.md) · [12,790 test instances and tight-family checks](results/dual_cover_ge.txt).
 
+### Historical signature oracle
+
+Compress historical demands to a span basis. Binary nullity two admits an exact quadratic-size signature-pair oracle; general nullity admits an XP algorithm. Cross-checked against exhaustive purchase subsets on 11343 instances. [Proof](docs/SIGNATURE_ORACLE.md) · [Results](results/signature_oracle.json)
+
 ## 2. Structural information changes required multiplication precision
 
 In truncated polynomial multiplication over the reals, we analyzed n bilinear products under independent adversarial multiplicative perturbations and free exact linear operations. Under the uniform promise |aᵢbⱼ| ≤ ε^κ for truncated terms, the draft matched bounds yield total precision [n+n(n−1)(1−κ)/2]L+O(1), where ε=2⁻ᴸ. A separate three-coefficient analysis suggests a bottleneck under nonuniform promises.
@@ -79,6 +83,7 @@ python scripts/check_hierarchical.py
 python scripts/check_dual_cover.py
 python scripts/check_dual_cover_ge.py
 python scripts/check_set_cover_embedding.py
+python scripts/check_signature_oracle.py
 python scripts/check_minimax_rank5.py
 ```
 

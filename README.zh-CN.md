@@ -54,6 +54,10 @@
 
 单次高斯消元可提取最小不相容回路。最大化最小剩余 slack 能改善个别实例，但在加权的零空间维数二问题中**最坏竞争比仍为 3**，即使每次选择唯一：(12A+5)/(4A+7) → 3。[证明与图结构刻画](docs/DUAL_COVER_GE.md) · [12,790 组测试及紧界构造](results/dual_cover_ge.txt)。
 
+### 历史签名预言机
+
+历史任务可无损压缩至其张成空间的基底。二元零度二的离线最优成本可用二次规模签名对枚举精确计算；一般零度得到 XP 算法。已与购买子集穷举交叉核验 11343 个实例。[证明](docs/SIGNATURE_ORACLE.md) · [结果](results/signature_oracle.json)
+
 ## 2. 结构信息会改变乘法所需精度
 
 在实数截断多项式乘法中，使用 n 次双线性乘法、精确且免费线性运算、独立最坏情形相对乘法扰动。若被截断单项式满足统一先验 |aᵢbⱼ| ≤ ε^κ，则草稿的匹配上下界为 [n+n(n−1)(1−κ)/2]L+O(1)，其中 ε=2⁻ᴸ。三阶非均匀约束进一步揭示候选瓶颈效应。
@@ -79,6 +83,7 @@ python scripts/check_hierarchical.py
 python scripts/check_dual_cover.py
 python scripts/check_dual_cover_ge.py
 python scripts/check_set_cover_embedding.py
+python scripts/check_signature_oracle.py
 python scripts/check_minimax_rank5.py
 ```
 
