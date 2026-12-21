@@ -62,6 +62,10 @@
 
 通过多色 Clique 归约，证明一般历史任务的精确离线获取在零空间维数参数下为 W[1]-hard，即使二元简单字典与单位成本亦然。[证明](docs/PARAMETERIZED_HARDNESS.md) · [核验](results/clique_gadget.txt)
 
+### 参数化边界
+
+固定域下，联合参数 (ν,d)（历史任务秩 d）及 (ν,b)（正整数购买预算 b）均有精确 FPT 算法；单任务因此在 ν 下为 FPT。在线 Greedy 另有 min(d,ν+1) 保证。[证明与 ETH 条件推论](docs/PARAMETER_BOUNDARIES.md) · [核验](results/parameter_boundaries.txt)
+
 ## 2. 结构信息会改变乘法所需精度
 
 在实数截断多项式乘法中，使用 n 次双线性乘法、精确且免费线性运算、独立最坏情形相对乘法扰动。若被截断单项式满足统一先验 |aᵢbⱼ| ≤ ε^κ，则草稿的匹配上下界为 [n+n(n−1)(1−κ)/2]L+O(1)，其中 ε=2⁻ᴸ。三阶非均匀约束进一步揭示候选瓶颈效应。
@@ -89,6 +93,7 @@ python scripts/check_dual_cover_ge.py
 python scripts/check_set_cover_embedding.py
 python scripts/check_signature_oracle.py
 python scripts/check_clique_gadget.py
+python scripts/check_parameter_boundaries.py
 python scripts/check_minimax_rank5.py
 ```
 

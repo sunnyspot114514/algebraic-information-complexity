@@ -62,6 +62,10 @@ Compress historical demands to a span basis. Binary nullity two admits an exact 
 
 Multicolored Clique reduces to exact offline historical acquisition parameterized by nullity, proving W[1]-hardness even for simple binary unit-cost dictionaries. [Proof](docs/PARAMETERIZED_HARDNESS.md) · [Checks](results/clique_gadget.txt)
 
+### Parameter boundaries
+
+Exact FPT algorithms for joint parameters (ν,d) (historical rank) and (ν,b) (positive integer purchase budget) over fixed fields; single-request acquisition is FPT in ν. Online Greedy also satisfies min(d,ν+1). [Proofs and conditional ETH transfer](docs/PARAMETER_BOUNDARIES.md) · [Checks](results/parameter_boundaries.txt)
+
 ## 2. Structural information changes required multiplication precision
 
 In truncated polynomial multiplication over the reals, we analyzed n bilinear products under independent adversarial multiplicative perturbations and free exact linear operations. Under the uniform promise |aᵢbⱼ| ≤ ε^κ for truncated terms, the draft matched bounds yield total precision [n+n(n−1)(1−κ)/2]L+O(1), where ε=2⁻ᴸ. A separate three-coefficient analysis suggests a bottleneck under nonuniform promises.
@@ -89,6 +93,7 @@ python scripts/check_dual_cover_ge.py
 python scripts/check_set_cover_embedding.py
 python scripts/check_signature_oracle.py
 python scripts/check_clique_gadget.py
+python scripts/check_parameter_boundaries.py
 python scripts/check_minimax_rank5.py
 ```
 
