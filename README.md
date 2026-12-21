@@ -58,6 +58,10 @@ A one-pass Gaussian-elimination oracle extracts a minimal inconsistent row circu
 
 Compress historical demands to a span basis. Binary nullity two admits an exact quadratic-size signature-pair oracle; general nullity admits an XP algorithm. Cross-checked against exhaustive purchase subsets on 11343 instances. [Proof](docs/SIGNATURE_ORACLE.md) · [Results](results/signature_oracle.json)
 
+### Parameterized hardness
+
+Multicolored Clique reduces to exact offline historical acquisition parameterized by nullity, proving W[1]-hardness even for simple binary unit-cost dictionaries. [Proof](docs/PARAMETERIZED_HARDNESS.md) · [Checks](results/clique_gadget.txt)
+
 ## 2. Structural information changes required multiplication precision
 
 In truncated polynomial multiplication over the reals, we analyzed n bilinear products under independent adversarial multiplicative perturbations and free exact linear operations. Under the uniform promise |aᵢbⱼ| ≤ ε^κ for truncated terms, the draft matched bounds yield total precision [n+n(n−1)(1−κ)/2]L+O(1), where ε=2⁻ᴸ. A separate three-coefficient analysis suggests a bottleneck under nonuniform promises.
@@ -84,6 +88,7 @@ python scripts/check_dual_cover.py
 python scripts/check_dual_cover_ge.py
 python scripts/check_set_cover_embedding.py
 python scripts/check_signature_oracle.py
+python scripts/check_clique_gadget.py
 python scripts/check_minimax_rank5.py
 ```
 
